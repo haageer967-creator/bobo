@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>أوتوبرايم | نظام إدارة معرض السيارات</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&family=Tajawal:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div class="app-shell">
+
+  <!-- ============ SIDEBAR ============ -->
+  <aside class="sidebar" id="sidebar">
+    <div class="brand">
+      <div class="brand-mark">
+        <svg viewBox="0 0 44 44" class="gauge-logo">
+          <circle cx="22" cy="22" r="18" class="gauge-track"/>
+          <path id="gaugeNeedle" class="gauge-needle" d="M22 22 L22 8"/>
+          <circle cx="22" cy="22" r="3" class="gauge-hub"/>
+        </svg>
+      </div>
+      <div class="brand-text">
+        <span class="brand-name">أوتوبرايم</span>
+        <span class="brand-sub">AUTOPRIME ERP</span>
+      </div>
+      <button class="sidebar-close" id="sidebarClose"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+
+    <nav class="nav-menu" id="navMenu">
+      <div class="nav-group-label">الرئيسية</div>
+      <a href="#dashboard" class="nav-item" data-page="dashboard"><i class="fa-solid fa-gauge-high"></i><span>لوحة التحكم</span></a>
+
+      <div class="nav-group-label">المخزون والمبيعات</div>
+      <a href="#cars" class="nav-item" data-page="cars"><i class="fa-solid fa-car-side"></i><span>السيارات</span></a>
+      <a href="#sales" class="nav-item" data-page="sales"><i class="fa-solid fa-file-invoice-dollar"></i><span>المبيعات</span></a>
+      <a href="#reservations" class="nav-item" data-page="reservations"><i class="fa-solid fa-bookmark"></i><span>الحجوزات</span></a>
+      <a href="#customers" class="nav-item" data-page="customers"><i class="fa-solid fa-users"></i><span>العملاء</span></a>
+
+      <div class="nav-group-label">الماليات</div>
+      <a href="#expenses" class="nav-item" data-page="expenses"><i class="fa-solid fa-screwdriver-wrench"></i><span>المصروفات والصيانة</span></a>
+      <a href="#treasury" class="nav-item" data-page="treasury"><i class="fa-solid fa-vault"></i><span>الخزينة</span></a>
+      <a href="#reports" class="nav-item" data-page="reports"><i class="fa-solid fa-chart-column"></i><span>التقارير</span></a>
+
+      <div class="nav-group-label">النظام</div>
+      <a href="#users" class="nav-item" data-page="users"><i class="fa-solid fa-user-shield"></i><span>المستخدمون والصلاحيات</span></a>
+    </nav>
+
+    <div class="sidebar-footer">
+      <div class="mini-stat">
+        <i class="fa-solid fa-circle-check"></i>
+        <div>
+          <strong id="sidebarAvailableCount">--</strong>
+          <span>سيارة متاحة الآن</span>
+        </div>
+      </div>
+    </div>
+  </aside>
+  <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+  <!-- ============ MAIN ============ -->
+  <div class="main-wrap">
+    <header class="topbar">
+      <button class="icon-btn burger" id="burgerBtn"><i class="fa-solid fa-bars"></i></button>
+
+      <div class="topbar-search">
+        <i class="fa-solid fa-magnifying-glass"></i>
+        <input type="text" id="globalSearch" placeholder="ابحث عن سيارة، عميل، فاتورة...">
+      </div>
+
+      <div class="topbar-actions">
+        <button class="icon-btn" id="notifBtn">
+          <i class="fa-solid fa-bell"></i>
+          <span class="badge-dot" id="notifDot"></span>
+        </button>
+
+        <div class="notif-panel" id="notifPanel"></div>
+
+        <div class="user-chip" id="userChip">
+          <img src="https://i.pravatar.cc/64?img=13" alt="user">
+          <div class="user-meta">
+            <strong>أحمد الشريف</strong>
+            <span>مدير المعرض</span>
+          </div>
+          <i class="fa-solid fa-chevron-down"></i>
+        </div>
+        <div class="user-menu" id="userMenu">
+          <a href="#"><i class="fa-solid fa-user"></i> الملف الشخصي</a>
+          <a href="#"><i class="fa-solid fa-gear"></i> الإعدادات</a>
+          <a href="#"><i class="fa-solid fa-right-from-bracket"></i> تسجيل الخروج</a>
+        </div>
+      </div>
+    </header>
+
+    <div class="breadcrumb" id="breadcrumb"></div>
+
+    <main class="page-content" id="pageContent">
+      <!-- Rendered dynamically by app.js -->
+    </main>
+  </div>
+</div>
+
+<!-- Modal root -->
+<div class="modal-overlay" id="modalOverlay">
+  <div class="modal-box" id="modalBox"></div>
+</div>
+
+<!-- Confirm dialog root -->
+<div class="confirm-overlay" id="confirmOverlay">
+  <div class="confirm-box">
+    <div class="confirm-icon"><i class="fa-solid fa-triangle-exclamation"></i></div>
+    <h3 id="confirmTitle">تأكيد الحذف</h3>
+    <p id="confirmMsg">هل أنت متأكد أنك تريد حذف هذا العنصر؟ لا يمكن التراجع عن هذا الإجراء.</p>
+    <div class="confirm-actions">
+      <button class="btn btn-ghost" id="confirmCancel">إلغاء</button>
+      <button class="btn btn-danger" id="confirmOk">نعم، حذف</button>
+    </div>
+  </div>
+</div>
+
+<!-- Toast root -->
+<div class="toast-stack" id="toastStack"></div>
+
+<script src="js/app.js"></script>
+</body>
+</html>
